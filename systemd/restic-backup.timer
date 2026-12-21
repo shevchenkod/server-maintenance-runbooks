@@ -1,0 +1,12 @@
+# /etc/systemd/system/restic-backup.timer
+# Stagger the minute across hosts so they do not hit the storage host together.
+[Unit]
+Description=daily restic full-server backup
+
+[Timer]
+OnCalendar=*-*-* 04:20:00 UTC
+Persistent=true
+RandomizedDelaySec=5m
+
+[Install]
+WantedBy=timers.target

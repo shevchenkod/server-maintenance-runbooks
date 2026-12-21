@@ -1,0 +1,13 @@
+# /etc/systemd/system/restic-backup.service
+[Unit]
+Description=restic full-server backup
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/restic-backup.sh daily
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7
+TimeoutStartSec=6h

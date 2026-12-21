@@ -1,0 +1,9 @@
+# local secrets and scratch
+*.key
+*.pem
+*password*
+.env
+*.log
+*.tmp
+*.bak
+_local/
